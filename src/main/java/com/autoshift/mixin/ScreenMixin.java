@@ -13,4 +13,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Screen.class)
 public class ScreenMixin {
 	@Inject(method = "hasShiftDown", at = @At("HEAD"), cancellable = true)
-	private static void autos
+	private static void autoshift$forceShift(CallbackInfoReturnable<Boolean> cir) {
+		if (!AutoShiftClient.enabled) return;
+		Screen s = MinecraftClient.getInstance().currentScreen;
+		if (s instanceof InventoryScreen || s instanceof CreativeInventoryScreen) {
+			cir.setReturnValue(true);
+		}
+	}
+}
