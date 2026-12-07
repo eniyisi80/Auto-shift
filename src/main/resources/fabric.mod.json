@@ -3,8 +3,11 @@
   "id": "autoshift",
   "version": "1.0.0",
   "name": "AutoShift Inventory",
-  "description": "Envanter acikken shift otomatik basili.",
+  "description": "Envanter acikken shift otomatik basili. /autoshift ile acilir kapanir.",
   "environment": "client",
+  "entrypoints": {
+    "client": ["com.autoshift.AutoShiftClient"]
+  },
   "mixins": ["autoshift.mixins.json"],
-  "depends": { "fabricloader": ">=0.15.0", "minecraft": "1.21.x", "java": ">=21" }
+  "depends": { "fabricloader": ">=0.15.0", "minecraft": "1.21.x", "java": ">=21", "fabric-api": "*" }
 }
